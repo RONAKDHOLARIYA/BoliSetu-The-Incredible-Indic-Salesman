@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - SARVAM_BASE_URL=${SARVAM_BASE_URL:-https://api.sarvam.ai}
+      - SARVAM_STT_MODEL=${SARVAM_STT_MODEL:-saaras:v3}
+      - SARVAM_CHAT_MODEL=${SARVAM_CHAT_MODEL:-sarvam-105b-conversations}
+      - SARVAM_TTS_MODEL=${SARVAM_TTS_MODEL:-bulbul:v3}
+      - CONFIDENCE_THRESHOLD=${CONFIDENCE_THRESHOLD:-0.75}
+      - MAX_TURNS_PER_MINUTE=${MAX_TURNS_PER_MINUTE:-24}
+    restart: unless-stopped
